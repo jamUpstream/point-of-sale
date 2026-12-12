@@ -36,7 +36,7 @@ Cashiers can sell, view products, and view and reprint only their own sales. Adm
 
 [Dark checkout](./screenshots/sell-dark.png) · [Demo login](./screenshots/login.png)
 
-Screenshots show the React interface at 1366 × 768 with demo fixtures. The Windows minimum is 760 × 600. Navigation compacts on smaller displays. Use the **Dark mode** switch in the sidebar or Settings. Motion follows the system reduced-motion preference. See the [0.1.1 UI audit](./UI-AUDIT.md) for tested sizes and remaining hardware checks.
+Screenshots show the React interface at 1366 × 768 with demo fixtures. The Windows minimum is 760 × 600. Navigation compacts on smaller displays. Use the **Dark mode** switch in the sidebar or Settings. Motion follows the system reduced-motion preference.
 
 ## Browsing records
 
@@ -112,7 +112,6 @@ The release executable is `src-tauri\target\release\simple-pos.exe`. The per-use
 - `src/` contains the React and strict TypeScript screens and receipt renderer.
 - `src-tauri/src/main.rs` exposes Tauri commands. `src-tauri/src/store/` contains business logic, SQLite operations and tests.
 - `src-tauri/migrations/` contains ordered SQLite migrations. Keep existing migrations unchanged when adding new ones.
-- [PLAN.md](../PLAN.md) records development milestones and verification limits.
 
 ## License
 

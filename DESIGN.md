@@ -1,2 +1,0 @@
-# Interface
-Follow DESIGN_BRIEF.md and design-tokens.css. Use Inter, tabular prices, blue primary actions, quiet surfaces, labelled navigation, 44 px controls and explicit warnings. Preserve contrast across bright and dim shifts. Keep scanning immediate. Respect reduced motion. Fit the Windows minimum of 760 × 600 and reflow below it for scaling. Keep 58 mm receipt printing separate from screen styling.
