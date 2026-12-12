@@ -1,0 +1,58 @@
+name: Windows build and tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Set up Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+      - run: npm ci
+      - run: cargo fmt --manifest-path src-tauri/Cargo.toml --check
+      - run: cargo clippy --locked --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+      - run: npm test
+      - run: npm run tauri -- build --ci --bundles nsis
+      - name: Check installer on the disposable runner
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $installer = Get-Item 'src-tauri/target/release/bundle/nsis/*-setup.exe'
+          $target = Join-Path $env:RUNNER_TEMP 'SimplePOS'
+          $result = Start-Process -FilePath $installer.FullName -ArgumentList "/S /D=$target" -WindowStyle Hidden -Wait -PassThru
+          if ($result.ExitCode -ne 0) { throw "Setup failed with exit code $($result.ExitCode)" }
+          node scripts/verify-installer.mjs (Join-Path $target 'simple-pos.exe')
+          if ($LASTEXITCODE -ne 0) { throw 'Installer validation failed' }
+          $db = Join-Path $env:LOCALAPPDATA 'com.jamupstream.simplepos/store.sqlite3'
+          $app = Start-Process -FilePath (Join-Path $target 'simple-pos.exe') -WindowStyle Hidden -PassThru
+          try {
+            $end = (Get-Date).AddSeconds(30)
+            while (!(Test-Path -LiteralPath $db) -and !$app.HasExited -and (Get-Date) -lt $end) {
+              Start-Sleep -Milliseconds 500
+            }
+            Start-Sleep -Seconds 2
+            if ($app.HasExited -or !(Test-Path -LiteralPath $db)) { throw 'First launch failed' }
+          } finally {
+            if (!$app.HasExited) { Stop-Process -InputObject $app }
+          }
+          "$((Get-FileHash $installer.FullName).Hash)  $($installer.Name)" | Set-Content -Encoding ascii "$($installer.FullName).sha256"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: simple-pos-windows-x64
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe*
+          if-no-files-found: error
+          compression-level: 0

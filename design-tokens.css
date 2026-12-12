@@ -1,0 +1,11 @@
+:root {
+  --bg:#f4f5f7; --panel:#ffffff; --ink:#171a21; --muted:#5a6170; --line:#dfe2e8;
+  --accent:#2453d6; --on-accent:#ffffff; --soft:#e8eefc; --warn:#a4510a;
+  --font:Inter, system-ui, sans-serif; --text:14px; --title:22px; --total:32px;
+  --radius-control:10px; --radius-card:12px; --radius-modal:14px;
+  --target:44px; --sidebar:184px; --cart:320px; --tile-min:150px;
+}
+[data-theme="dark"] {
+  --bg:#10131a; --panel:#1a1f29; --ink:#e9ecf3; --muted:#9aa3b5; --line:#2d3442;
+  --accent:#7ea2ff; --on-accent:#0b1226; --soft:#26324f; --warn:#f2b155;
+}

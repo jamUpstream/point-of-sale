@@ -1,0 +1,125 @@
+.workspace:has(.reports) {
+  height: 100vh;
+  padding: 0;
+}
+.reports {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: auto;
+  padding: 20px;
+  overflow-wrap: anywhere;
+}
+.reports h1 {
+  margin-right: auto;
+}
+.reports h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.reports section {
+  background: var(--panel);
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.stats,
+.reportGrid {
+  display: grid;
+  gap: 12px;
+}
+.stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.stats section {
+  gap: 5px;
+}
+.stats strong {
+  font-size: 24px;
+}
+.reportGrid {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+.reportGrid .split span:last-child {
+  color: var(--muted);
+  flex: none;
+}
+.bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 10px;
+  height: 170px;
+  margin-top: 2px;
+}
+.bars > div {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.bars span:first-child {
+  font-size: 11px;
+}
+.plot {
+  position: relative;
+}
+.plot b,
+.plot i {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+.plot i {
+  height: 1px;
+  background: var(--line);
+}
+.plot b {
+  background: var(--accent);
+  border-radius: 6px 6px 0 0;
+}
+.plot .negative {
+  background: var(--warn);
+  border-radius: 0 0 6px 6px;
+}
+.drawer > form {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.drawer > form > div {
+  margin-right: auto;
+}
+.drawer label {
+  width: 175px;
+}
+.drawer output {
+  font-weight: 700;
+  padding-bottom: 12px;
+}
+.drawer summary {
+  cursor: pointer;
+  min-height: 44px;
+  line-height: 1.6;
+  padding: 11px 0;
+}
+.drawer details p {
+  padding: 6px 0;
+}
+.reports [role="status"] {
+  color: var(--accent);
+}
+@media (max-width: 1040px) {
+  .reportGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

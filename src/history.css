@@ -1,0 +1,114 @@
+.workspace:has(.history) {
+  height: 100vh;
+  padding: 0;
+}
+.history {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.sales,
+.salePanel {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 12px;
+}
+.sales {
+  flex: 1;
+  overflow: auto;
+}
+.sales h1 {
+  margin-right: auto;
+}
+.sales [role="status"] {
+  color: var(--accent);
+}
+.dates label {
+  flex: 1;
+  min-width: 145px;
+}
+.dates select {
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  min-height: 44px;
+  padding: 0 12px;
+}
+[data-theme="dark"] .dates input {
+  color-scheme: dark;
+}
+.sales .rows {
+  min-height: 80px;
+}
+.saleRow {
+  width: 100%;
+  min-height: 56px;
+  gap: 12px;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.saleRow span:first-of-type {
+  flex: 1;
+  text-align: left;
+  color: var(--muted);
+}
+.saleRow:hover {
+  background: var(--soft);
+}
+.saleRow:focus-visible {
+  outline-offset: -2px;
+}
+.salePanel {
+  width: var(--cart);
+  flex: none;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  background: var(--panel);
+  border-left: 1px solid var(--line);
+  gap: 10px;
+}
+.salePanel h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.salePanel > .split,
+.breakdown,
+.reversal {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.salePanel > .split {
+  font-size: 18px;
+}
+.salePanel .split span:last-child {
+  text-align: right;
+}
+.salePanel p {
+  font-size: 13px;
+}
+.reversal {
+  color: var(--warn);
+  display: grid;
+  gap: 5px;
+}
+.history dialog {
+  width: min(94vw, 420px);
+}
+@media (max-width: 970px) {
+  .salePanel {
+    width: 270px;
+  }
+  .saleRow {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .saleRow span:first-of-type {
+    flex-basis: 100%;
+    order: 1;
+  }
+}

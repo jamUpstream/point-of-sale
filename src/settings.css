@@ -1,0 +1,76 @@
+.workspace:has(.settings) {
+  height: 100vh;
+  padding: 0;
+}
+.settings {
+  padding: 20px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.settings h1 {
+  margin-bottom: 14px;
+}
+.settings h2 {
+  font-size: 16px;
+  margin: 0;
+}
+.settings > [role] {
+  margin-bottom: 12px;
+}
+.settings > [role="status"] {
+  color: var(--accent);
+}
+.settingGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.settingStack,
+.settingGrid section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.settingGrid section {
+  gap: 10px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  background: var(--panel);
+}
+.settings form {
+  gap: 10px;
+}
+.settings select,
+.reports select {
+  min-height: var(--target);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  padding: 0 12px;
+  font: inherit;
+  color: var(--ink);
+}
+.settings .userRow {
+  padding: 0 8px;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  border-color: transparent;
+}
+.settings .userRow:hover {
+  background: var(--soft);
+}
+.userRow svg {
+  flex: none;
+  color: var(--muted);
+}
+.demoTag {
+  color: var(--warn);
+  padding: 8px 14px;
+}
+.settings dialog {
+  width: min(420px, 94vw);
+}

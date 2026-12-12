@@ -1,0 +1,75 @@
+.pager,
+.pageButtons,
+.pageSummary,
+.pager label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pager {
+  flex: none;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 6px 14px;
+}
+.pageSummary {
+  justify-content: space-between;
+  flex: 1 1 280px;
+  gap: 4px 12px;
+  color: var(--muted);
+}
+.pager .pageSummary [role="status"] {
+  color: var(--muted);
+}
+.pager label {
+  flex-direction: row;
+  width: auto;
+  gap: 6px;
+}
+#root .pager select {
+  width: 84px;
+  padding-left: 10px;
+}
+.pageButtons {
+  gap: 4px;
+  justify-content: center;
+  margin-inline: auto;
+  max-width: 100%;
+}
+.pager .pageButtons button {
+  padding: 0 4px;
+  font-weight: 500;
+}
+.pager button[aria-current] {
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.pageRows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  scroll-margin-top: 48px;
+}
+.pageRows:empty {
+  display: none;
+}
+.pageRows + .pager {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.products > .rows {
+  min-height: 80px;
+}
+.products {
+  overflow: auto;
+}
+.products > .tools,
+.products > .head {
+  flex: none;
+}
+@media (max-width: 719px) {
+  .products {
+    overflow: visible;
+  }
+}
